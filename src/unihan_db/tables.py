@@ -24,8 +24,13 @@ joins`_.
 
 from __future__ import annotations
 
+import typing as t
+
 from sqlalchemy import Boolean, Column, ForeignKey, Integer, String
 from sqlalchemy.orm import DeclarativeBase, relationship
+
+if t.TYPE_CHECKING:
+    from .bootstrap import to_dict as _row_to_dict
 
 
 class Base(DeclarativeBase):
@@ -34,6 +39,10 @@ class Base(DeclarativeBase):
 
 class Unhn(Base):
     """Unhn core table."""
+
+    if t.TYPE_CHECKING:
+        # The bootstrap mapper event binds this function as an instance method.
+        to_dict = _row_to_dict
 
     __tablename__ = "Unhn"
     char = Column(String(1), primary_key=True, index=True, unique=True)
