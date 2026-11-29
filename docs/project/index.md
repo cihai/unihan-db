@@ -19,7 +19,7 @@ Development setup and how to get involved.
 :link: code-style
 :link-type: doc
 [Ruff](https://github.com/astral-sh/ruff),
-[mypy](https://github.com/python/mypy), and import conventions.
+[ty](https://docs.astral.sh/ty/), and import conventions.
 :::
 
 :::{grid-item-card} Releasing

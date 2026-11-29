@@ -8,7 +8,7 @@ windows:
     main-pane-height: 67%
   panes:
   - focus: true
-  - just watch-mypy
+  - just watch-ty
   - just start
 - window_name: docs
   layout: main-horizontal

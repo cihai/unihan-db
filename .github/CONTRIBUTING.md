@@ -13,7 +13,7 @@ constraints every change is held to, and the map of what is where, are in
 unihan-db also follows the
 [cihai contributing guide](https://cihai.git-pull.com/project/contributing/)
 for conventions shared across the cihai family — the same `pytest`,
-`sphinx`, `mypy`, `ruff`, and `tmuxp` tooling applies there too.
+`sphinx`, `ruff`, and `tmuxp` tooling applies there too.
 
 ## Getting set up
 
@@ -21,8 +21,8 @@ for conventions shared across the cihai family — the same `pytest`,
 $ uv sync --all-extras --dev
 ```
 
-`just --list` shows every available command, including file watchers
-(`just watch-ruff`, `just watch-mypy`, `just watch-docs`) that need
+`just --list` shows every available command. `just watch-ty` uses ty's
+native watcher. `just watch-ruff` and `just watch-docs` use
 [`entr`](https://eradman.com/entrproject/).
 
 ## The gates
@@ -39,10 +39,10 @@ Lint:
 $ uv run ruff check . --fix --show-fixes
 ```
 
-Type-check (`[tool.mypy]` runs in strict mode):
+Type-check the package, tests, examples, and project configuration:
 
 ```console
-$ uv run mypy .
+$ uv run ty check .
 ```
 
 Test:
@@ -61,10 +61,11 @@ removes a test, are in
 Before claiming a test or a gate works, show it failing. A gate that has
 never been red is an assumption.
 
-CI (`.github/workflows/tests.yml`) runs `ruff check .`, `ruff format .
---check`, `mypy .`, and `pytest --cov=./ --cov-report=xml` against Python
-3.11 and 3.15 on every push and pull request. It is the order of record —
-match it exactly before you call a change done.
+CI runs these gates on Python 3.11 and 3.15. Each job sets `UV_PYTHON`
+to its matrix version for dependency installation and tests, and passes
+that version to ty with `--python-version`. Locally, ty uses the minimum
+Python version in `requires-python`. Ruff requires parameter and return
+annotations.
 
 ### Import conventions
 

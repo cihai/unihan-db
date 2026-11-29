@@ -118,7 +118,7 @@ $ cd unihan-db
 See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) for the gates and
 commands. unihan-db follows the
 [cihai contributing guide](https://cihai.git-pull.com/project/contributing/)
-for conventions shared across the cihai family: `pytest`, `sphinx`, `mypy`,
+for conventions shared across the cihai family: `pytest`, `sphinx`,
 `ruff`, `tmuxp`, and file watcher helpers such as `entr(1)`.
 
 ## Python versions
