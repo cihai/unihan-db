@@ -157,7 +157,7 @@ Run before each commit:
 ```bash
 uv run ruff format . && \
 uv run ruff check . --fix --show-fixes && \
-uv run mypy src tests && \
+uv run ty check . && \
 uv run pytest
 ```
 
@@ -286,7 +286,7 @@ gh pr create --title "py(deps) Bump <package> v<old> -> v<new>" --body "$(cat <<
 ## Test plan
 
 - [x] `uv run pytest` passes
-- [x] `uv run mypy src tests` passes
+- [x] `uv run ty check .` passes
 - [x] `uv run ruff check .` passes
 EOF
 )"

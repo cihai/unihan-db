@@ -221,30 +221,29 @@ def to_dict(obj: t.Any, found: set[t.Any] | None = None) -> dict[str, object]:
     dict :
         dictionary representation of a SQLAlchemy query
     """
-
-    def _get_key_value(c: str) -> t.Any:
-        if isinstance(getattr(obj, c), datetime):
-            return (c, getattr(obj, c).isoformat())
-        return (c, getattr(obj, c))
-
     found_: set[t.Any]
 
     found_ = set() if found is None else found
 
     mapper = class_mapper(obj.__class__)
-    columns = [column.key for column in mapper.columns]
+    columns = {}
+    for column in mapper.columns:
+        key = column.key
+        value = getattr(obj, key)
+        columns[key] = value.isoformat() if isinstance(value, datetime) else value
 
-    result = dict(map(_get_key_value, columns))
+    relationships = {}
     for name, relation in mapper.relationships.items():
         if relation not in found_:
             found_.add(relation)
             related_obj = getattr(obj, name)
             if related_obj is not None:
-                if relation.uselist:
-                    result[name] = [to_dict(child, found) for child in related_obj]
-                else:
-                    result[name] = to_dict(related_obj, found)
-    return result
+                relationships[name] = (
+                    [to_dict(child, found) for child in related_obj]
+                    if relation.uselist
+                    else to_dict(related_obj, found)
+                )
+    return {**columns, **relationships}
 
 
 def add_to_dict(b: t.Any) -> t.Any:

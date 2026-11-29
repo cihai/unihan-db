@@ -61,7 +61,7 @@ def run(unihan_options: dict[str, object] | None = None) -> None:
 
     assert random_row is not None
 
-    log.info(pprint.pformat(random_row.to_dict()))  # type:ignore
+    log.info(pprint.pformat(random_row.to_dict()))
 
 
 if __name__ == "__main__":
@@ -118,7 +118,7 @@ $ cd unihan-db
 See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) for the gates and
 commands. unihan-db follows the
 [cihai contributing guide](https://cihai.git-pull.com/project/contributing/)
-for conventions shared across the cihai family: `pytest`, `sphinx`, `mypy`,
+for conventions shared across the cihai family: `pytest`, `sphinx`,
 `ruff`, `tmuxp`, and file watcher helpers such as `entr(1)`.
 
 ## Python versions
