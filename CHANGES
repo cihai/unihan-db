@@ -36,6 +36,8 @@ $ uvx --from 'unihan-db' --prerelease allow python -c "import unihan_db.bootstra
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+Type checkers now recognize `to_dict()` on mapped `Unhn` rows. The method serializes the mapped fields by name. ([#374](https://github.com/cihai/unihan-db/pull/374))
+
 ### Breaking changes
 
 #### Python 3.11 is now the minimum
