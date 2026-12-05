@@ -23,6 +23,8 @@ was asked for.
 
 ## Which policy applies
 
+- Architecture boundaries, module ownership, rejected patterns, and review
+  criteria: [REVIEW.md](REVIEW.md)
 - Documentation, user-facing text, `CHANGES`, commit messages, docstrings,
   and source comments: [.github/WRITING.md](.github/WRITING.md)
 - Environment, the gates, tests, documentation builds, releases, and pull
@@ -44,6 +46,9 @@ stated twice, the file listed above is the one that governs.
   for every change to the public API or ORM schema.
 - A passing gate is evidence only once it has been shown capable of
   failing. Pair a new test with a deliberate break that proves it bites.
+- Keep `AGENTS.md` (with `CLAUDE.md` symlinked to it) and
+  `src/unihan_db/AGENTS.md` as the only agent entrypoints; do not reintroduce
+  `.cursor/rules` or `.windsurfrules`.
 
 Tests run offline: a real `bootstrap_unihan()` downloads from unicode.org,
 so the suite zips the fixtures under `tests/fixtures/` instead — never add a
@@ -74,6 +79,6 @@ or suppress a diagnostic solely to make the checker pass.
 - API reference: https://unihan-db.git-pull.com/api/
 - unihan-etl, the ETL pipeline this package loads from:
   https://unihan-etl.git-pull.com
-- cihai, end-user character lookups built on this schema:
+- cihai, sibling CJK character lookup library in the cihai family:
   https://cihai.git-pull.com
 - UNIHAN dataset: https://www.unicode.org/charts/unihan.html
