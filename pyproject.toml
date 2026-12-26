@@ -36,7 +36,7 @@ readme = "README.md"
 dependencies = [
   "appdirs",
   "SQLAlchemy>=2",
-  "unihan-etl~=0.43.0"
+  "unihan-etl~=0.44.0"
 ]
 
 [project.urls]
