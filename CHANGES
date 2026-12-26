@@ -30,17 +30,23 @@ $ uv add unihan-db --prerelease allow
 $ uvx --from 'unihan-db' --prerelease allow python -c "import unihan_db.bootstrap as bootstrap; print(bootstrap.TABLE_NAME)"
 ```
 
-## unihan-db 0.23.x (unreleased)
+## unihan-db 0.24.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
-Type checkers now recognize `to_dict()` on mapped `Unhn` rows. The method serializes the mapped fields by name. ([#374](https://github.com/cihai/unihan-db/pull/374))
+## unihan-db 0.23.0 (2026-12-26)
+
+unihan-db 0.23.0 moves to unihan-etl 0.44.0, whose fields match Unicode 17.0.
+The default import returns the same data as before, and type checkers now
+understand `to_dict()` on {class}`~unihan_db.tables.Unhn` rows. Before
+upgrading, note that Python 3.11 is the new minimum, and check the UNIHAN file
+names if you pass your own `input_files`.
 
 ### Breaking changes
 
-#### Python 3.11 is now the minimum
+#### Python 3.11 is now the minimum (#371)
 
 unihan-db now requires Python 3.11 or newer. Python 3.10 reached end of life in October 2026, and the test matrix now covers Python 3.11 and 3.15.
 
@@ -52,6 +58,13 @@ Minimum `unihan-etl~=0.44.0` (was `~=0.43.0`). This bump does not change what
 the default import returns. If you pass your own `input_files`, `kRSUnicode`
 and `kTotalStrokes` now need `Unihan_IRGSources.txt`, and `kCihaiT` needs
 `Unihan_DictionaryIndices.txt`.
+
+### What's new
+
+#### Type checkers recognize `to_dict()` on `Unhn` rows (#374)
+
+`to_dict()` on a mapped {class}`~unihan_db.tables.Unhn` row now has a type, so
+type checkers accept the call. It returns the same data as before.
 
 ### Documentation
 
@@ -69,15 +82,18 @@ without hunting through the navigation.
 #### CI actions updated to current majors
 
 Workflow actions moved to their current major releases: `actions/checkout` v7,
-`actions/cache` v6, `astral-sh/setup-uv` v9.0.0, `codecov/codecov-action` v7,
+`actions/cache` v6, `astral-sh/setup-uv` v10, `codecov/codecov-action` v7,
 and `dorny/paths-filter` v4. Workflow behavior is unchanged, though setup-uv no
 longer prunes the uv cache, so the first run after this repopulates it.
 
-#### ruff 0.16.0 (#368)
+#### ty replaces mypy for type checks (#374)
 
-Minimum `ruff>=0.16.0` (was unpinned). The 0.16 line formats Python code blocks
-inside Markdown, so `just ruff-format` and the CI format check now cover
-documentation examples alongside source.
+`uv run ty check .` is the type-checking gate locally and in CI.
+
+#### Minimum `ruff>=0.17.8` (was unpinned) (#368)
+
+This ruff formats Python code blocks inside Markdown, so `just ruff-format` and
+the CI format check now cover documentation examples alongside source.
 
 The lint configuration also adopts ruff's default rule set. `select` became
 `extend-select`, so the project's linters layer on top of the curated defaults
