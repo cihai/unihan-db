@@ -33,9 +33,8 @@ from unihan_db.tables import (
     kIRG_TSource,
     kIRG_USource,
     kIRG_VSource,
-    kIRGDaeJaweon,
     kIRGHanyuDaZidian,
-    kIRGKangXi,
+    kKangXi,
     kMandarin,
     kRSAdobe_Japan1_6,
     kRSUnicode,
@@ -214,31 +213,18 @@ def import_char(
             ),
         )
 
-    if "kIRGKangXi" in char:
-        kikx_locations: list[UnhnLocation] = []
-        for _kikx in char["kIRGKangXi"]:
-            assert isinstance(_kikx, dict)
-            kikx_locations.append(
+    if "kKangXi" in char:
+        kkx_locations: list[UnhnLocation] = []
+        for _kkx in char["kKangXi"]:
+            assert isinstance(_kkx, dict)
+            kkx_locations.append(
                 UnhnLocation(
-                    page=_kikx["page"],
-                    character=_kikx["character"],
-                    virtual=_kikx["virtual"],
+                    page=_kkx["page"],
+                    character=_kkx["character"],
+                    virtual=_kkx["virtual"],
                 ),
             )
-        c.kIRGKangXi.append(kIRGKangXi(locations=kikx_locations))
-
-    if "kIRGDaeJaweon" in char:
-        kidj_locations: list[UnhnLocation] = []
-        for _kidj in char["kIRGDaeJaweon"]:
-            assert isinstance(_kidj, dict)
-            kidj_locations.append(
-                UnhnLocation(
-                    page=_kidj["page"],
-                    character=_kidj["character"],
-                    virtual=_kidj["virtual"],
-                ),
-            )
-        c.kIRGDaeJaweon.append(kIRGDaeJaweon(locations=kidj_locations))
+        c.kKangXi.append(kKangXi(locations=kkx_locations))
 
     if "kFenn" in char:
         for _kf in char["kFenn"]:

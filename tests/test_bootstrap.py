@@ -57,3 +57,21 @@ def test_import_unihan_raw(
     bootstrap.bootstrap_unihan(session, unihan_options)
 
     session.commit()
+
+
+def test_import_kKangXi(unihan_options: UnihanOptions) -> None:
+    """Each Kangxi position keeps its page, character and virtual flag."""
+    session = bootstrap.get_session("sqlite://")
+    bootstrap.bootstrap_unihan(session, unihan_options)
+
+    def positions(char: str) -> list[tuple[int, int, int]]:
+        unhn = session.query(Unhn).filter_by(char=char).one()
+        return [
+            (location.page, location.character, location.virtual)
+            for kangxi in unhn.kKangXi
+            for location in kangxi.locations
+        ]
+
+    assert positions("㐀") == [(78, 1, 0)]
+    assert positions("㐂") == [(78, 10, 1)]
+    assert positions("关") == [(127, 7, 0), (879, 5, 0)]
