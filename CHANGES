@@ -30,11 +30,17 @@ $ uv add unihan-db --prerelease allow
 $ uvx --from 'unihan-db' --prerelease allow python -c "import unihan_db.bootstrap as bootstrap; print(bootstrap.TABLE_NAME)"
 ```
 
-## unihan-db 0.25.x (unreleased)
+## unihan-db 0.26.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
+
+## unihan-db 0.25.0 (2026-12-26)
+
+unihan-db 0.25.0 stores the two Japanese variant fields from Unicode 18.0, which
+link the old and new forms of a character. Delete an existing database so it is
+rebuilt with them.
 
 ### What's new
 
