@@ -75,3 +75,20 @@ def test_import_kKangXi(unihan_options: UnihanOptions) -> None:
     assert positions("㐀") == [(78, 1, 0)]
     assert positions("㐂") == [(78, 10, 1)]
     assert positions("关") == [(127, 7, 0), (879, 5, 0)]
+
+
+def test_import_japanese_variants(unihan_options: UnihanOptions) -> None:
+    """Old and new Japanese forms link to each other's codepoints."""
+    session = bootstrap.get_session("sqlite://")
+    bootstrap.bootstrap_unihan(session, unihan_options)
+
+    def lookup(char: str) -> Unhn:
+        return session.query(Unhn).filter_by(char=char).one()
+
+    assert [v.ucn for v in lookup("乘").kJapaneseNewVariant] == ["U+4E57"]
+    assert [v.ucn for v in lookup("乗").kJapaneseOldVariant] == ["U+4E58"]
+    assert [v.ucn for v in lookup("弁").kJapaneseOldVariant] == [
+        "U+74E3",
+        "U+8FA8",
+        "U+8FAF",
+    ]

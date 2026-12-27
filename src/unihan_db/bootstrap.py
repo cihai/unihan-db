@@ -85,6 +85,8 @@ UNIHAN_FIELDS = [
     "kHanYu",
     "kHanyuPinyin",
     "kJapaneseKun",
+    "kJapaneseNewVariant",
+    "kJapaneseOldVariant",
     "kJapaneseOn",
     "kKorean",
     "kMandarin",

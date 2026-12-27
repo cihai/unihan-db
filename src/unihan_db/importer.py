@@ -34,6 +34,8 @@ from unihan_db.tables import (
     kIRG_USource,
     kIRG_VSource,
     kIRGHanyuDaZidian,
+    kJapaneseNewVariant,
+    kJapaneseOldVariant,
     kKangXi,
     kMandarin,
     kRSAdobe_Japan1_6,
@@ -225,6 +227,16 @@ def import_char(
                 ),
             )
         c.kKangXi.append(kKangXi(locations=kkx_locations))
+
+    if "kJapaneseNewVariant" in char:
+        kjn = char["kJapaneseNewVariant"]
+        assert isinstance(kjn, str)
+        c.kJapaneseNewVariant.append(kJapaneseNewVariant(ucn=kjn))
+
+    if "kJapaneseOldVariant" in char:
+        for kjo in char["kJapaneseOldVariant"]:
+            assert isinstance(kjo, str)
+            c.kJapaneseOldVariant.append(kJapaneseOldVariant(ucn=kjo))
 
     if "kFenn" in char:
         for _kf in char["kFenn"]:

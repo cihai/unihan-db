@@ -62,6 +62,8 @@ class Unhn(Base):
     kHanYu = relationship("kHanYu")
     kDaeJaweon = relationship("kDaeJaweon")
     kKangXi = relationship("kKangXi")
+    kJapaneseNewVariant = relationship("kJapaneseNewVariant")
+    kJapaneseOldVariant = relationship("kJapaneseOldVariant")
     kFenn = relationship("kFenn")
     kHanyuPinlu = relationship("kHanyuPinlu")
     kHDZRadBreak = relationship("kHDZRadBreak")
@@ -433,6 +435,24 @@ class kKangXi(GenericIndice):
     __mapper_args__ = {"polymorphic_identity": "kKangXi"}
 
     id = Column(Integer, ForeignKey("GenericIndice.id"), primary_key=True)
+
+
+class kJapaneseNewVariant(Base):
+    """Table for kJapaneseNewVariant UNIHAN data."""
+
+    __tablename__ = "kJapaneseNewVariant"
+    id = Column(Integer, primary_key=True)
+    char_id = Column(String(1), ForeignKey("Unhn.char"))
+    ucn = Column(String(8))
+
+
+class kJapaneseOldVariant(Base):
+    """Table for kJapaneseOldVariant UNIHAN data."""
+
+    __tablename__ = "kJapaneseOldVariant"
+    id = Column(Integer, primary_key=True)
+    char_id = Column(String(1), ForeignKey("Unhn.char"))
+    ucn = Column(String(8))
 
 
 class kFenn(Base):
