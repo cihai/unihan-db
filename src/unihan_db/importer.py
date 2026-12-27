@@ -33,7 +33,6 @@ from unihan_db.tables import (
     kIRG_TSource,
     kIRG_USource,
     kIRG_VSource,
-    kIRGDaeJaweon,
     kIRGHanyuDaZidian,
     kIRGKangXi,
     kMandarin,
@@ -226,19 +225,6 @@ def import_char(
                 ),
             )
         c.kIRGKangXi.append(kIRGKangXi(locations=kikx_locations))
-
-    if "kIRGDaeJaweon" in char:
-        kidj_locations: list[UnhnLocation] = []
-        for _kidj in char["kIRGDaeJaweon"]:
-            assert isinstance(_kidj, dict)
-            kidj_locations.append(
-                UnhnLocation(
-                    page=_kidj["page"],
-                    character=_kidj["character"],
-                    virtual=_kidj["virtual"],
-                ),
-            )
-        c.kIRGDaeJaweon.append(kIRGDaeJaweon(locations=kidj_locations))
 
     if "kFenn" in char:
         for _kf in char["kFenn"]:

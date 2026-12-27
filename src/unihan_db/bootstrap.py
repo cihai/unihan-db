@@ -104,7 +104,6 @@ UNIHAN_FIELDS = [
     "kZVariant",
     "kIICore",
     "kDaeJaweon",
-    "kIRGDaeJaweon",
     "kIRGKangXi",
     "kIRG_GSource",
     "kIRG_HSource",
