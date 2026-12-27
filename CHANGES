@@ -43,20 +43,41 @@ _Notes on the upcoming release will go here._
 Unicode 18.0
 [removed both fields](https://www.unicode.org/L2/L2025/25226.htm#185-C14), so
 both tables were already empty in a new database.
-{class}`~unihan_db.tables.Unhn` rows and `to_dict()` no longer include them.
-`kDaeJaweon` still gives the same Dae Jaweon positions. unihan-db has no other
-Kangxi dictionary positions.
+{class}`~unihan_db.tables.Unhn` rows and `to_dict()` no longer include them. Use
+`kKangXi`, which is new in this release, and `kDaeJaweon`. Both have the same
+columns as the tables they replace:
 
-Delete and rebuild a database made by an earlier version. Looking up characters
-in it still works, but a query for every `GenericIndice` row stops with an error
-at the first row from a removed table.
+```python
+# Before
+unhn.kIRGKangXi
+unhn.kIRGDaeJaweon
+
+# After
+unhn.kKangXi
+unhn.kDaeJaweon
+```
+
+A few Kangxi positions differ from the ones `kIRGKangXi` gave.
+
+Delete and rebuild a database made by an earlier version. Until you do, its
+`kKangXi` data is empty or missing, and a query for every `GenericIndice` row
+stops with an error.
 
 ### Dependencies
 
 #### `unihan-etl` 0.45.0 matches Unicode 18.0 (#382)
 
-Minimum `unihan-etl~=0.45.0` (was `~=0.44.0`). Apart from the two removed
-tables, this bump does not change what the default import returns.
+Minimum `unihan-etl~=0.45.0` (was `~=0.44.0`). Apart from the Kangxi and Dae
+Jaweon changes above, the default import returns the same data.
+
+### What's new
+
+#### Kangxi dictionary positions from `kKangXi` (#382)
+
+The default import now fills `Unhn.kKangXi` with a character's positions in the
+Kangxi dictionary. Each has a page, a character number on that page, and a
+virtual flag, which is `1` for a character the dictionary does not contain. A
+character can have more than one position.
 
 ## unihan-db 0.23.0 (2026-12-26)
 
