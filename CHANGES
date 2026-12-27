@@ -30,11 +30,19 @@ $ uv add unihan-db --prerelease allow
 $ uvx --from 'unihan-db' --prerelease allow python -c "import unihan_db.bootstrap as bootstrap; print(bootstrap.TABLE_NAME)"
 ```
 
-## unihan-db 0.24.x (unreleased)
+## unihan-db 0.25.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
+
+## unihan-db 0.24.0 (2026-12-26)
+
+unihan-db 0.24.0 moves to unihan-etl 0.45.0, whose fields match Unicode 18.0.
+Unicode removed `kIRGKangXi` and `kIRGDaeJaweon`, so their tables are gone, and
+a new `kKangXi` table holds Kangxi dictionary positions. Before upgrading,
+switch to `kKangXi` and `kDaeJaweon`, and delete an existing database so it is
+rebuilt.
 
 ### Breaking changes
 
