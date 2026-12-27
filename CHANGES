@@ -36,6 +36,28 @@ $ uvx --from 'unihan-db' --prerelease allow python -c "import unihan_db.bootstra
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+### Breaking changes
+
+#### `kIRGKangXi` and `kIRGDaeJaweon` tables removed (#382)
+
+Unicode 18.0
+[removed both fields](https://www.unicode.org/L2/L2025/25226.htm#185-C14), so
+both tables were already empty in a new database.
+{class}`~unihan_db.tables.Unhn` rows and `to_dict()` no longer include them.
+`kDaeJaweon` still gives the same Dae Jaweon positions. unihan-db has no other
+Kangxi dictionary positions.
+
+Delete and rebuild a database made by an earlier version. Looking up characters
+in it still works, but a query for every `GenericIndice` row stops with an error
+at the first row from a removed table.
+
+### Dependencies
+
+#### `unihan-etl` 0.45.0 matches Unicode 18.0 (#382)
+
+Minimum `unihan-etl~=0.45.0` (was `~=0.44.0`). Apart from the two removed
+tables, this bump does not change what the default import returns.
+
 ## unihan-db 0.23.0 (2026-12-26)
 
 unihan-db 0.23.0 moves to unihan-etl 0.44.0, whose fields match Unicode 17.0.
