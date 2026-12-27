@@ -53,7 +53,6 @@ class Unhn(Base):
     kMandarin = relationship("kMandarin")
     kTotalStrokes = relationship("kTotalStrokes")
     kIRGHanyuDaZidian = relationship("kIRGHanyuDaZidian")
-    kIRGKangXi = relationship("kIRGKangXi")
     kHanyuPinyin = relationship("kHanyuPinyin")
     kXHC1983 = relationship("kXHC1983")
     kCheungBauer = relationship("kCheungBauer")
@@ -422,15 +421,6 @@ class kDaeJaweon(GenericIndice):
 
     __tablename__ = "kDaeJaweon"
     __mapper_args__ = {"polymorphic_identity": "kDaeJaweon"}
-
-    id = Column(Integer, ForeignKey("GenericIndice.id"), primary_key=True)
-
-
-class kIRGKangXi(GenericIndice):
-    """Table for kIRGKangXi UNIHAN data."""
-
-    __tablename__ = "kIRGKangXi"
-    __mapper_args__ = {"polymorphic_identity": "kIRGKangXi"}
 
     id = Column(Integer, ForeignKey("GenericIndice.id"), primary_key=True)
 
