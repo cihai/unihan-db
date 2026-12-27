@@ -61,6 +61,7 @@ class Unhn(Base):
     kIICore = relationship("kIICore")
     kHanYu = relationship("kHanYu")
     kDaeJaweon = relationship("kDaeJaweon")
+    kKangXi = relationship("kKangXi")
     kFenn = relationship("kFenn")
     kHanyuPinlu = relationship("kHanyuPinlu")
     kHDZRadBreak = relationship("kHDZRadBreak")
@@ -421,6 +422,15 @@ class kDaeJaweon(GenericIndice):
 
     __tablename__ = "kDaeJaweon"
     __mapper_args__ = {"polymorphic_identity": "kDaeJaweon"}
+
+    id = Column(Integer, ForeignKey("GenericIndice.id"), primary_key=True)
+
+
+class kKangXi(GenericIndice):
+    """Table for kKangXi UNIHAN data."""
+
+    __tablename__ = "kKangXi"
+    __mapper_args__ = {"polymorphic_identity": "kKangXi"}
 
     id = Column(Integer, ForeignKey("GenericIndice.id"), primary_key=True)
 
